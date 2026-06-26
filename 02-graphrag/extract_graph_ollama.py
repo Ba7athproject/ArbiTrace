@@ -16,7 +16,7 @@ load_dotenv()
 
 # Déduction de la racine du projet : utilise la variable d'env, sinon le parent du parent du script
 DEFAULT_BASE = Path(__file__).resolve().parent.parent
-PROJECT_ROOT = Path(os.getenv("GR_ENQUETES_ROOT", str(DEFAULT_BASE)))
+PROJECT_ROOT = Path(os.getenv("ARBITRACE_ROOT", str(DEFAULT_BASE)))
 
 # Définition des répertoires relatifs à la racine
 BASE_DIR = PROJECT_ROOT / "02-graphrag"

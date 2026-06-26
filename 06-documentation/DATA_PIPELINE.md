@@ -2,7 +2,7 @@
 
 [← Retour à l'architecture](ARCHITECTURE.md)
 
-Ce document détaille le cycle de vie de la donnée au sein du système GR_ENQUETES, décrivant chaque transformation, du document brut à la visualisation finale.
+Ce document détaille le cycle de vie de la donnée au sein du système ARBITRACE, décrivant chaque transformation, du document brut à la visualisation finale.
 
 ## 🔄 Vue d'ensemble du flux
 

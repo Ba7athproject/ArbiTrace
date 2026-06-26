@@ -1,4 +1,4 @@
-# Architecture du Système GR_ENQUETES
+# Architecture du Système ARBITRACE
 
 Ce document décrit l'architecture technique et le flux de données du système de graphe d'investigation.
 

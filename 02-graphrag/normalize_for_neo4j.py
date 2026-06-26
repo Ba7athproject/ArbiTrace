@@ -12,7 +12,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 DEFAULT_BASE = Path(__file__).resolve().parent.parent
-PROJECT_ROOT = Path(os.getenv("GR_ENQUETES_ROOT", str(DEFAULT_BASE)))
+PROJECT_ROOT = Path(os.getenv("ARBITRACE_ROOT", str(DEFAULT_BASE)))
 
 BASE_DIR = PROJECT_ROOT / "02-graphrag"
 CUSTOM_GRAPH_DIR = BASE_DIR / "output" / "custom_graph"

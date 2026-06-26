@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 # Configuration des chemins pour le projet
 load_dotenv()
 DEFAULT_BASE = Path(__file__).resolve().parent.parent
-PROJECT_ROOT = Path(os.getenv("GR_ENQUETES_ROOT", str(DEFAULT_BASE)))
+PROJECT_ROOT = Path(os.getenv("ARBITRACE_ROOT", str(DEFAULT_BASE)))
 EXPORT_DIR = PROJECT_ROOT / "02-graphrag" / "exports"
 EXPORT_DIR.mkdir(parents=True, exist_ok=True)
 

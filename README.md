@@ -1,4 +1,4 @@
-# Projet GR_ENQUETES : Graphe de Connaissances pour l'Arbitrage International
+# Projet ARBITRACE : Graphe de Connaissances pour l'Arbitrage International
 
 Ce projet est une plateforme d'investigation technique visant à cartographier les réseaux d'acteurs et les événements procéduraux liés aux arbitrages d'investissement internationaux (notamment l'affaire **Zenith Energy vs République Tunisienne - ICSID ARB/23/18**).
 

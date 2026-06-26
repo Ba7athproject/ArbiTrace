@@ -8,7 +8,7 @@ import NetworkGraph from '../components/NetworkGraph';
 import { Activity, Search, AlertCircle, Loader2 } from 'lucide-react';
 
 /**
- * Dashboard principal de l'OSINT Nexus - Ba7ath
+ * Dashboard principal de l'ArbiTrace - Ba7ath
  * Centralise la cartographie relationnelle et la chronologie de procédure.
  */
 const Dashboard = () => {
@@ -145,7 +145,7 @@ const Dashboard = () => {
                             BA7ATH
                         </span>
                         <span className="text-[10px] text-slate-400 uppercase tracking-widest font-bold">
-                            OSINT Nexus
+                            ArbiTrace
                         </span>
                     </div>
                 </div>

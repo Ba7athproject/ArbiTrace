@@ -9,7 +9,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 DEFAULT_BASE = Path(__file__).resolve().parent.parent
-PROJECT_ROOT = Path(os.getenv("GR_ENQUETES_ROOT", str(DEFAULT_BASE)))
+PROJECT_ROOT = Path(os.getenv("ARBITRACE_ROOT", str(DEFAULT_BASE)))
 OUTPUT_DIR = PROJECT_ROOT / "02-graphrag" / "output"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -74,7 +74,7 @@ def run_audit():
     print("Génération du rapport d'audit...")
     with open(AUDIT_FILE, "w", encoding="utf-8") as f:
         f.write("====================================================\n")
-        f.write(" RAPPORT D'AUDIT NEO4J - PROJET GR_ENQUETES\n")
+        f.write(" RAPPORT D'AUDIT NEO4J - PROJET ARBITRACE\n")
         f.write("====================================================\n\n")
 
         with driver.session() as session:
