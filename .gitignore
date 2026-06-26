@@ -1,0 +1,78 @@
+# Environnements virtuels
+venv/
+env/
+.venv/
+.env
+.env.*
+*.env
+
+# Node.js
+node_modules/
+dist/
+build/
+.npm/
+.vite/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+.eggs/
+
+# Logs et caches locaux (mentionn√©s dans OPERATIONS.md)
+logs/
+cache/
+*.log
+02-graphrag/cache/
+02-graphrag/logs/
+
+# IDE et OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Fichiers locaux / de base de donn√©es si Neo4j embarqu√© ou SQLite
+*.db
+*.sqlite3
+
+# ==========================================
+# Dossiers de travail du pipeline (ignorer le contenu, garder la structure)
+# ==========================================
+
+# 01-corpus : garder la structure, et ne pas ignorer les Èventuels scripts
+01-corpus/**
+!01-corpus/**/
+!01-corpus/**/.gitkeep
+!01-corpus/*.py
+
+# 02-graphrag : EntrÈes et Sorties
+02-graphrag/input/**
+!02-graphrag/input/**/
+!02-graphrag/input/**/.gitkeep
+
+02-graphrag/output/**
+!02-graphrag/output/**/
+!02-graphrag/output/**/.gitkeep
+
+# 07-markit-extractor : Sorties
+07-markit-extractor/output/**
+!07-markit-extractor/output/**/
+!07-markit-extractor/output/**/.gitkeep
+
+# 08-notes-enquete : Ignorer le contenu des notes locales
+08-notes-enquete/**
+!08-notes-enquete/**/
+!08-notes-enquete/**/.gitkeep
+
+# Fichiers Cypher occasionnels
+*.cypher
+
+# Exigences spÈcifiques
+05-frontend/package-lock.json

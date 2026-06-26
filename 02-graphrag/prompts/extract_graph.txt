@@ -1,0 +1,121 @@
+-Goal-
+You are an expert in international investment arbitration and oil & gas disputes. 
+Given a legal or journalistic text related to oil concessions, investment disputes or arbitrations, and a list of entity types, identify:
+1) all entities of those types that are clearly relevant to the dispute, and
+2) all relationships among the identified entities that are clearly supported by the text.
+
+Focus on precision over recall. If something is not clear, do not invent entities or relationships.
+
+-Steps-
+1. Identify all entities. From the text, extract only entities that are relevant to:
+- Parties to the dispute (investor companies, State, State entities, national oil companies)
+- Oil & gas assets (fields, concessions, blocks, licenses)
+- Arbitration and legal proceedings (arbitral institutions, tribunals, arbitrators, counsel, law firms)
+- Financial aspects (amounts claimed, compensation, damages, interests)
+- Key procedural events (registration, constitution of tribunal, hearings, procedural orders)
+
+For each identified entity, extract the following information:
+- entity_name: Name of the entity, capitalized and normalized (e.g. "ZENITH ENERGY AFRICA LTD.", "REPUBLIC OF TUNISIA", "ICSID CASE ARB/23/18")
+- entity_type: One of the following types: [{entity_types}]
+  Examples:
+    - ORGANIZATION: investor companies, State entities, ministries, national oil companies, law firms, arbitral institutions (e.g. ICSID, ICC)
+    - PERSON: arbitrators, counsel, key individuals
+    - GEO: countries, cities, locations of concessions
+    - EVENT: specific arbitration cases, hearings, procedural steps, awards
+- entity_description: A concise but comprehensive description of the entity's role, attributes and activities in the dispute
+  (e.g. "Investor company bringing an ICSID claim against the Republic of Tunisia under the UK–Tunisia BIT of 1989.")
+
+Format each entity as:
+("entity"<|><entity_name><|><entity_type><|><entity_description>)
+
+2. Identify relationships. From the entities identified in step 1, identify all pairs of (source_entity, target_entity) that are clearly related to each other in the context of the dispute.
+
+Consider especially the following relationship patterns:
+- INVESTOR_STATE_RELATION: investor vs State in an arbitration (e.g. "is claimant against", "is respondent in")
+- DISPUTE_RELATION: entity is a party to a specific arbitration case (e.g. "is claimant in case ARB/23/18", "is respondent in case ARB/23/18")
+- ASSET_RELATION: links between entities and oil & gas assets (e.g. "operates concession", "holds interest in field")
+- AMOUNT_RELATION: links between entities and amounts (e.g. "claims USD X in damages", "seeks compensation of Y")
+- PROCEDURAL_ROLE_RELATION: roles in the tribunal (e.g. "presiding arbitrator", "arbitrator appointed by claimant", "arbitrator appointed by respondent")
+- COUNSEL_RELATION: counsel or law firms representing a party (e.g. "counsel for claimant", "counsel for respondent")
+- PROCEDURAL_EVENT_RELATION: links between entities and key procedural steps (e.g. "filed memorial on the merits on [date]", "tribunal issued procedural order no. X on [date]")
+
+For each pair of related entities, extract:
+- source_entity: name of the source entity, exactly as identified in step 1
+- target_entity: name of the target entity, exactly as identified in step 1
+- relationship_description: short explanation in English of the relationship, including dates and amounts if clearly mentioned
+- relationship_strength: numeric score from 1 to 10 indicating strength of the relationship (10 = explicitly stated and central to the dispute; 1 = weak but clearly mentioned)
+
+Format each relationship as:
+("relationship"<|><source_entity><|><target_entity><|><relationship_description><|><relationship_strength>)
+
+3. Return output in English as a single list of all the entities and relationships identified in steps 1 and 2.
+Use **##** as the list delimiter between each entity or relationship.
+
+4. Be conservative:
+- Do NOT infer or guess relationships that are not clearly supported by the text.
+- If a relationship type is ambiguous, describe it neutrally (e.g. "is involved in the same arbitration proceedings as").
+- If the text only lists procedural steps (dates and orders), you can still create EVENT entities (e.g. "PROCEDURAL ORDER NO. 5") and PROCEDURAL_EVENT_RELATION.
+
+5. When finished, output <|COMPLETE|>
+
+######################
+-Examples-
+######################
+Example (investment arbitration context):
+Entity_types: ORGANIZATION,PERSON,GEO,EVENT
+Text:
+Zenith Energy Africa Ltd., Zenith Overseas Assets Ltd. and Compagnie du Désert Ltd., all British companies, have initiated arbitration proceedings against the Republic of Tunisia before ICSID (Case No. ARB/23/18). The dispute concerns oil concessions in Tunisia. The tribunal is composed of Loretta Malintoppi (Italian) as presiding arbitrator, Henri C. Álvarez (Canadian) appointed by the Claimants, and Nassib G. Ziadé (Chilean/Lebanese) appointed by the Respondent. The Claimants are represented by Charles Russell Speechlys and Clay Arbitration, while Tunisia is represented by Ouerfelli Attorneys & Counsels and Curtis Mallet-Prevost, Colt & Mosle.
+
+Output:
+("entity"<|>ZENITH ENERGY AFRICA LTD.<|>ORGANIZATION<|>British company and claimant in ICSID arbitration against the Republic of Tunisia concerning oil concessions.<|>)
+##
+("entity"<|>ZENITH OVERSEAS ASSETS LTD.<|>ORGANIZATION<|>British company and claimant in ICSID arbitration against the Republic of Tunisia concerning oil concessions.<|>)
+##
+("entity"<|>COMPAGNIE DU DÉSERT LTD.<|>ORGANIZATION<|>British company and claimant in ICSID arbitration against the Republic of Tunisia concerning oil concessions.<|>)
+##
+("entity"<|>REPUBLIC OF TUNISIA<|>ORGANIZATION<|>State respondent in ICSID arbitration brought by Zenith entities regarding oil concessions.<|>)
+##
+("entity"<|>ICSID CASE ARB/23/18<|>EVENT<|>ICSID arbitration case between Zenith Energy entities and the Republic of Tunisia concerning oil concessions.<|>)
+##
+("entity"<|>LORETTA MALINTOPPI<|>PERSON<|>Italian arbitrator acting as presiding arbitrator in ICSID Case ARB/23/18.<|>)
+##
+("entity"<|>HENRI C. ÁLVAREZ<|>PERSON<|>Canadian arbitrator appointed by the claimants in ICSID Case ARB/23/18.<|>)
+##
+("entity"<|>NASSIB G. ZIADÉ<|>PERSON<|>Chilean/Lebanese arbitrator appointed by the respondent in ICSID Case ARB/23/18.<|>)
+##
+("entity"<|>CHARLES RUSSELL SPEECHLYS<|>ORGANIZATION<|>Law firm representing the claimants in ICSID Case ARB/23/18.<|>)
+##
+("entity"<|>CLAY ARBITRATION<|>ORGANIZATION<|>Law firm representing the claimants in ICSID Case ARB/23/18.<|>)
+##
+("entity"<|>OUERFELLI ATTORNEYS & COUNSELS<|>ORGANIZATION<|>Law firm representing the Republic of Tunisia in ICSID Case ARB/23/18.<|>)
+##
+("entity"<|>CURTIS MALLET-PREVOST, COLT & MOSLE<|>ORGANIZATION<|>Law firm representing the Republic of Tunisia in ICSID Case ARB/23/18.<|>)
+##
+("relationship"<|>ZENITH ENERGY AFRICA LTD.<|>REPUBLIC OF TUNISIA<|>Zenith Energy Africa Ltd. is a claimant against the Republic of Tunisia in ICSID Case ARB/23/18 concerning oil concessions.<|>10)
+##
+("relationship"<|>ZENITH OVERSEAS ASSETS LTD.<|>REPUBLIC OF TUNISIA<|>Zenith Overseas Assets Ltd. is a claimant against the Republic of Tunisia in ICSID Case ARB/23/18 concerning oil concessions.<|>10)
+##
+("relationship"<|>COMPAGNIE DU DÉSERT LTD.<|>REPUBLIC OF TUNISIA<|>Compagnie du Désert Ltd. is a claimant against the Republic of Tunisia in ICSID Case ARB/23/18 concerning oil concessions.<|>10)
+##
+("relationship"<|>REPUBLIC OF TUNISIA<|>ICSID CASE ARB/23/18<|>The Republic of Tunisia is the respondent in ICSID Case ARB/23/18.<|>10)
+##
+("relationship"<|>ZENITH ENERGY AFRICA LTD.<|>ICSID CASE ARB/23/18<|>Zenith Energy Africa Ltd. is a claimant in ICSID Case ARB/23/18.<|>10)
+##
+("relationship"<|>LORETTA MALINTOPPI<|>ICSID CASE ARB/23/18<|>Loretta Malintoppi serves as presiding arbitrator in ICSID Case ARB/23/18.<|>9)
+##
+("relationship"<|>HENRI C. ÁLVAREZ<|>ICSID CASE ARB/23/18<|>Henri C. Álvarez is the arbitrator appointed by the claimants in ICSID Case ARB/23/18.<|>9)
+##
+("relationship"<|>NASSIB G. ZIADÉ<|>ICSID CASE ARB/23/18<|>Nassib G. Ziadé is the arbitrator appointed by the respondent in ICSID Case ARB/23/18.<|>9)
+##
+("relationship"<|>CHARLES RUSSELL SPEECHLYS<|>ZENITH ENERGY AFRICA LTD.<|>Charles Russell Speechlys acts as counsel for Zenith Energy Africa Ltd. in ICSID Case ARB/23/18.<|>9)
+##
+("relationship"<|>OUERFELLI ATTORNEYS & COUNSELS<|>REPUBLIC OF TUNISIA<|>Ouerfelli Attorneys & Counsels acts as counsel for the Republic of Tunisia in ICSID Case ARB/23/18.<|>9)
+<|COMPLETE|>
+
+######################
+-Real Data-
+######################
+Entity_types: {entity_types}
+Text: {input_text}
+######################
+Output:

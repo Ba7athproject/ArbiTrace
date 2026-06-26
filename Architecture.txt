@@ -1,0 +1,15 @@
+05-frontend/
+├── package.json
+├── vite.config.js
+├── tailwind.config.js
+├── src/
+│   ├── main.jsx
+│   ├── App.jsx
+│   ├── index.css
+│   ├── services/
+│   │   └── api.js                # Connexion avec l'API FastAPI
+│   ├── components/
+│   │   ├── NetworkGraph.jsx      # Le composant de cartographie OSINT
+│   │   └── Timeline.jsx          # Le composant chronologique
+│   └── pages/
+│       └── Dashboard.jsx         # La vue principale d'investigation

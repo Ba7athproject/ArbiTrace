@@ -1,0 +1,12 @@
+04-api-fastapi/
+├── .env                     # Variables de configuration (secrets)
+├── requirements.txt         # Dépendances du projet
+├── main.py                  # Point d'entrée de l'application FastAPI
+├── core/
+│   ├── config.py            # Chargement de la configuration
+│   └── database.py          # Gestionnaire de connexion Neo4j
+├── models/
+│   └── schemas.py           # Modèles Pydantic pour la validation des données
+└── routers/
+    ├── network.py           # Endpoints pour le graphe relationnel (nœuds/arêtes)
+    └── timeline.py          # Endpoints pour les chronologies (ton toolkit Cypher)

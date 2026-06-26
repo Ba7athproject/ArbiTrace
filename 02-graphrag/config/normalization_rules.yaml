@@ -1,0 +1,64 @@
+# 02-graphrag/config/normalization_rules.yaml
+
+# Corrections typographiques courantes (ex: OCR défaillant ou erreurs LLM)
+typo_corrections:
+  "ZENATH": "ZENITH"
+  "ZENITHS ": "ZENITH "
+  " RÉPUBLIQUE TUNISIENNE": " REPUBLIQUE TUNISIENNE"
+  "RÉPUBLIKE": "REPUBLIQUE"
+
+# Heuristiques de mapping des labels Neo4j basées sur des mots-clés
+type_heuristics:
+  person_prefixes: 
+    - "ME "
+    - "M "
+    - "MME "
+    - "MADAME "
+    - "MONSIEUR "
+    - "DR "
+    - "PROF "
+    - "MR "
+    - "MS "
+  person_keywords: 
+    - " KC"
+    - " QC"
+  event_keywords: 
+    - "ORDONNANCE"
+    - "PROCEDURAL ORDER"
+    - "ORDER NO"
+    - "ORDRE NO"
+    - "HEARING"
+    - "ARBITRATION TRIBUNAL"
+    - "TRIBUNAL ARBITRAL"
+    - "CASE ARB/"
+    - "ARB/23/18"
+    - "AFFAIRE CIRDI"
+    - "CIRDI CASE"
+    - "ICSID CASE"
+  location_keywords: 
+    - "TUNISIE"
+    - "TUNISIENE"
+    - "REPUBLIQUE"
+    - "RÉPUBLIQUE"
+    - "REPUBLIC OF"
+    - "TUNISIA"
+  organization_keywords: 
+    - "ATTORNEYS"
+    - "COUNSELS"
+    - "CABINET"
+    - "LAW"
+    - "CIRDI"
+    - "ICSID"
+    - "CENTRE INTERNATIONAL"
+    - "CHARLES RUSSELL"
+    - "OUERFELLI"
+
+# Mapping des types de relations (LLM -> Neo4j)
+relation_keywords:
+  "INVESTOR_STATE_RELATION": "INVESTOR_STATE_RELATION"
+  "DISPUTE_RELATION": "DISPUTE_RELATION"
+  "ASSET_RELATION": "ASSET_RELATION"
+  "AMOUNT_RELATION": "AMOUNT_RELATION"
+  "PROCEDURAL_ROLE_RELATION": "PROCEDURAL_ROLE_RELATION"
+  "COUNSEL_RELATION": "COUNSEL_RELATION"
+  "PROCEDURAL_EVENT_RELATION": "PROCEDURAL_EVENT_RELATION"

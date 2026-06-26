@@ -1,0 +1,11 @@
+input_dir: "../01-corpus"
+output_markdown_dir: "output/markdown"
+output_csv_dir: "output/csv"
+
+include_patterns:
+  - "*.pdf"
+  - "*.docx"
+  - "*.html"
+
+exclude_patterns:
+  - "*draft*"
